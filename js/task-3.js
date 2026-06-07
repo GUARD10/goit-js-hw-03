@@ -1,15 +1,17 @@
-'use strict';
-
-const firstTestArray = [1, 2, 3, 4, 5];
-const secondTestArray = [12, 24, 8, 41, 76];
-
 function filterArray(numbers, value) {
-  return numbers.filter(num => num > value);
+  const result = [];
+
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] > value) {
+      result.push(numbers[i]);
+    }
+  }
+
+  return result;
 }
 
-console.log('Task 3:');
-OutputHelper.printResult('task-3-output', filterArray(firstTestArray, 3));
-OutputHelper.printResult('task-3-output', filterArray(firstTestArray, 4));
-OutputHelper.printResult('task-3-output', filterArray(firstTestArray, 5));
-OutputHelper.printResult('task-3-output', filterArray(secondTestArray, 38));
-OutputHelper.printResult('task-3-output', filterArray(secondTestArray, 20));
+console.log(filterArray([1, 2, 3, 4, 5], 3));
+console.log(filterArray([1, 2, 3, 4, 5], 4));
+console.log(filterArray([1, 2, 3, 4, 5], 5));
+console.log(filterArray([12, 24, 8, 41, 76], 38));
+console.log(filterArray([12, 24, 8, 41, 76], 20));
